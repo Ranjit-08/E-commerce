@@ -1,8 +1,0 @@
-<!DOCTYPE html><html><head><title>Checkout</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="assets/css/style.css"></head><body>
-<nav class="nav"><a class="logo" href="user-dashboard.html">Shop<span>Sphere</span></a><div><button onclick="logout()" class="btn ghost">Logout</button></div></nav>
-<form class="form" id="checkoutForm"><h2>Checkout & Payment</h2><div id="cartBox" class="muted"></div><label>Address</label><textarea id="addressLine" required></textarea><div class="row"><input id="city" placeholder="City" required><input id="state" placeholder="State" required></div><input id="pincode" placeholder="Pincode" required><label>Payment Method</label><select id="paymentMethod"><option>MOCK_CARD</option><option>MOCK_UPI</option><option>MOCK_NETBANKING</option></select><button class="btn">Pay & Place Order</button></form><div id="toast" class="toast"></div>
-<script src="assets/js/config.js"></script><script src="assets/js/api.js"></script><script>
-if(!user()||user().role!=='USER') location.href='login.html';
-async function load(){const list=await api('/user/cart');const total=list.reduce((s,i)=>s+Number(i.line_total),0);cartBox.innerHTML=`Items: ${list.length}<br>Total: ₹${total}`;} load();
-checkoutForm.onsubmit=async(e)=>{e.preventDefault();try{const res=await api('/orders/checkout',{method:'POST',body:JSON.stringify({addressLine:addressLine.value,city:city.value,state:state.value,pincode:pincode.value,paymentMethod:paymentMethod.value})});toast(res.message);setTimeout(()=>location.href='user-dashboard.html',1200)}catch(err){toast(err.message)}}
-</script></body></html>
